@@ -92,9 +92,18 @@ def test_gui_controls_playback_resize_and_width_guard():
     win.resize(1520, 920)
     app.processEvents()
 
+    # Verify switching Filter Family to IIR then applying Mixed Noise resets back to FIR FFT
+    win.family_combo.setCurrentIndex(win.family_combo.findData("iir:fft"))
+    app.processEvents()
+    assert win.build_configs()[1].family == "iir"
+    win._apply_preset("Mixed Noise")
+    app.processEvents()
+    assert win.build_configs()[1].family == "fir"
+    assert win.build_configs()[1].conv_method == "fft"
+
     # Run comprehensive built-in self-test (all 10 records, Rec 113 width guard, FIR FFT vs Time, etc.)
     report = run_gui_self_test(win, app)
     assert report["all_passed"] is True
     assert report["checks"]["filters_and_convolution"]["fir_fft_vs_time_max_diff_mv"] < 1e-11
-    assert report["checks"]["rpeak_and_width_guard_rec113"]["f1_guard_on"] > 0.95
+    assert report["checks"]["rpeak_and_width_guard_rec113"]["f1_guard_on"] > 0.97
     win.close()

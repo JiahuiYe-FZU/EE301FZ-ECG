@@ -237,9 +237,9 @@ class ECGDemoWindow(QtWidgets.QMainWindow):
         fam_row = QtWidgets.QHBoxLayout()
         fam_row.addWidget(QtWidgets.QLabel("Filter Family:"))
         self.family_combo = QtWidgets.QComboBox()
-        self.family_combo.addItem("FIR (FFT Zero-Delay Conv)", userData=("fir", "fft"))
-        self.family_combo.addItem("FIR (Time-Domain Conv)", userData=("fir", "time"))
-        self.family_combo.addItem("Butterworth IIR (Zero-Phase)", userData=("iir", "fft"))
+        self.family_combo.addItem("FIR (FFT Zero-Delay Conv)", userData="fir:fft")
+        self.family_combo.addItem("FIR (Time-Domain Conv)", userData="fir:time")
+        self.family_combo.addItem("Butterworth IIR (Zero-Phase)", userData="iir:fft")
         fam_row.addWidget(self.family_combo)
         filt_layout.addLayout(fam_row)
 
@@ -494,7 +494,7 @@ class ECGDemoWindow(QtWidgets.QMainWindow):
             if pli_idx >= 0:
                 self.pli_freq_combo.setCurrentIndex(pli_idx)
 
-            target_family_data = ("iir", "fft") if fc.family == "iir" else ("fir", fc.conv_method)
+            target_family_data = "iir:fft" if fc.family == "iir" else f"fir:{fc.conv_method}"
             fam_idx = self.family_combo.findData(target_family_data)
             if fam_idx >= 0:
                 self.family_combo.setCurrentIndex(fam_idx)
@@ -545,7 +545,7 @@ class ECGDemoWindow(QtWidgets.QMainWindow):
             target_snr_db=target_snr,
             seed=42,
         )
-        family, conv_method = self.family_combo.currentData()
+        family, conv_method = str(self.family_combo.currentData()).split(":", 1)
         filter_cfg = FilterConfig(
             family=str(family),
             enable_hp=self.hp_check.isChecked(),
@@ -787,16 +787,16 @@ def run_gui_self_test(window: ECGDemoWindow, app: QtWidgets.QApplication) -> dic
     # 5. FIR FFT vs FIR Time vs Butterworth IIR + HP/LP/BS switching
     window._apply_preset("Mixed Noise")
     app.processEvents()
-    window.family_combo.setCurrentIndex(window.family_combo.findData(("fir", "fft")))
+    window.family_combo.setCurrentIndex(window.family_combo.findData("fir:fft"))
     app.processEvents()
     y_fir_fft = window.current_result.filtered_ecg.copy()
 
-    window.family_combo.setCurrentIndex(window.family_combo.findData(("fir", "time")))
+    window.family_combo.setCurrentIndex(window.family_combo.findData("fir:time"))
     app.processEvents()
     y_fir_time = window.current_result.filtered_ecg.copy()
     fft_time_max_diff = float(np.max(np.abs(y_fir_fft - y_fir_time)))
 
-    window.family_combo.setCurrentIndex(window.family_combo.findData(("iir", "fft")))
+    window.family_combo.setCurrentIndex(window.family_combo.findData("iir:fft"))
     app.processEvents()
     iir_f1 = float(window.current_result.det_metrics_filtered.f1)
 
@@ -892,6 +892,7 @@ def run_gui_self_test(window: ECGDemoWindow, app: QtWidgets.QApplication) -> dic
 
     # Restore default Mixed Noise on Rec 100
     window.preset_combo.setCurrentText("Mixed Noise")
+    window._apply_preset("Mixed Noise")
     app.processEvents()
 
     report["all_passed"] = all(c["passed"] for c in report["checks"].values())

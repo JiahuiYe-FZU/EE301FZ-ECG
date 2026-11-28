@@ -42,6 +42,9 @@ excludes = [
     "notebook",
     "scipy.tests",
     "numpy.tests",
+    "pyarrow",
+    "numba",
+    "llvmlite",
 ]
 
 a = Analysis(
