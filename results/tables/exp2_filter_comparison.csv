@@ -1,0 +1,10 @@
+method,family,causal,input_snr_db,output_snr_db,snr_improvement_db,rmse_filtered_mv,pli_50hz_energy,pli_50hz_suppression_db,f1_score,hr_abs_error_bpm,filter_time_ms
+FIR HP Only,fir,False,10.0,10.2149,0.2149,0.054178,0.001647,0.0,1.0,0.0,1.235
+FIR LP Only,fir,False,10.0,10.9596,0.9596,0.049726,8.4355e-10,62.91,1.0,0.0,1.162
+FIR BS Only,fir,False,10.0,10.6935,0.6935,0.051273,3.8134e-09,56.35,1.0,0.0,1.575
+FIR HP + LP,fir,False,10.0,11.2293,1.2293,0.048206,8.4355e-10,62.91,1.0,0.0,2.006
+FIR HP + BS,fir,False,10.0,10.9461,0.9461,0.049803,3.8134e-09,56.35,1.0,0.0,2.059
+FIR HP + LP + BS,fir,False,10.0,11.2293,1.2293,0.048205,1.9637e-15,119.24,1.0,0.0,3.148
+IIR HP + LP,iir,False,10.0,11.2049,1.2049,0.048341,5.6097e-05,14.68,1.0,0.0,1.305
+IIR HP + LP + BS,iir,False,10.0,11.1992,1.1992,0.048373,1.1241e-09,61.66,1.0,0.0,2.102
+Causal FIR HP+LP+BS,fir,True,10.0,-2.6888,-12.6888,0.239333,1.9714e-15,119.22,0.3862,0.0297,2.66

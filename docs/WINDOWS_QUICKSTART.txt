@@ -1,0 +1,31 @@
+ECG Signal Processing Lab (Windows x64 Standalone v1.0.0)
+===========================================================
+
+1. Quick Start
+--------------
+- Extract the entire archive (EE301FZ_ECG_Windows_x64_v1.0.0.zip) to any folder.
+- Keep ECG_Signal_Processing_Lab.exe together with its adjacent _internal\ folder.
+- Double-click ECG_Signal_Processing_Lab.exe to launch the application.
+- No Python installation, external libraries, environment variables, administrator rights, or internet connection are required.
+
+2. Main Features
+----------------
+- Recorded MIT-BIH Arrhythmia Database playback (10 bundled MLII records at 360 Hz:
+  100, 101, 103, 105, 106, 108, 113, 115, 119, 234).
+- Synthetic noise simulation: Baseline Wander (0.25 Hz), Power-line Interference (50/60 Hz),
+  and band-limited High-Frequency Noise (60-150 Hz) with exact Target SNR scaling (-5 to 30 dB).
+- Classical digital filters: Zero-delay FIR (FFT or explicit Time-Domain convolution) and
+  zero-phase Butterworth IIR cascades (High-Pass, Low-Pass, Band-Stop).
+- Real-time single-sided Hann-windowed FFT spectrum & cascade frequency response plots.
+- R-peak detection with refractory period, prominence threshold, and toggleable 100 ms
+  Max Peak Width Guard (T-wave filter), plus Average & Instantaneous Heart Rate metrics.
+- 6 one-click Demo Presets (Clean Reference ECG, Baseline Wander, Power-line Interference,
+  High-frequency Noise, Mixed Noise, Severe Noise).
+
+3. Educational Disclaimer & Data Attribution
+--------------------------------------------
+- This software plays back pre-recorded MIT-BIH ECG signals strictly for educational
+  demonstration in EE301FZ (Signals and Systems). It is NOT a real-time human acquisition
+  system and NOT a medical or clinical diagnostic tool.
+- Bundled MIT-BIH records are redistributed under the Open Data Commons Attribution
+  License v1.0 (ODC-By 1.0). See _internal\data\DATA_LICENSE_AND_ATTRIBUTION.md for details.

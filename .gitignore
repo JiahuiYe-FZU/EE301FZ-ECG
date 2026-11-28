@@ -1,0 +1,40 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# PyInstaller & Windows release binaries (distributed via GitHub Releases)
+build/
+dist/
+release/
+*.exe
+*.zip
+*.msi
+*.7z
+
+# Regenerable intermediate NPZ bundles (data/raw/*.{hea,dat,atr} and manifest are kept)
+data/processed/*.npz
+
+# IDE / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log.tmp
+
+# Secrets / credentials
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*

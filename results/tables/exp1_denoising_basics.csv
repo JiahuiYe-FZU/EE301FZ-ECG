@@ -1,0 +1,5 @@
+scenario,record_id,input_snr_db,output_snr_db,snr_improvement_db,rmse_noisy_mv,rmse_filtered_mv,bw_band_energy_noisy,bw_band_energy_filtered,bw_suppression_db,pli_band_energy_noisy,pli_band_energy_filtered,pli_suppression_db,hf_band_energy_noisy,hf_band_energy_filtered,hf_suppression_db,f1_noisy,f1_filtered,hr_err_filtered_bpm
+Baseline Wander (0.25 Hz),100,10.0,11.2144,1.2144,0.055535,0.048289,0.011657,7.4377e-05,21.95,8.508e-05,2.2441e-16,115.79,0.00021081,4.019e-11,67.2,1.0,1.0,0.0
+Power-line Interference (50 Hz),100,10.0,11.2622,1.2622,0.055535,0.048023,0.0025582,1.9987e-05,21.07,0.0093204,1.0517e-14,119.48,0.00021081,4.019e-11,67.2,1.0,1.0,0.0
+High-frequency Noise (60-150 Hz),100,10.0,11.2626,1.2626,0.055535,0.048021,0.0025582,1.9987e-05,21.07,8.655e-05,2.2514e-16,115.85,0.009274,1.6319e-09,67.55,1.0,1.0,0.0
+"Mixed Noise (BW+PLI+HF, 10 dB)",100,10.0,11.2293,1.2293,0.055535,0.048205,0.0087149,5.6874e-05,21.85,0.0016471,1.9637e-15,119.24,0.0015832,2.8453e-10,67.45,1.0,1.0,0.0
