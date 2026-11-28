@@ -12,7 +12,7 @@
 |---|---|
 | **GitHub 账号** | `JiahuiYe-FZU`（说明：原请求中 `JiahuiYeFZU` 在 GitHub 返回 404 不存在，经用户明确确认切换使用本机已授权的账号 `JiahuiYe-FZU`） |
 | **仓库真实地址** | `https://github.com/JiahuiYe-FZU/EE301FZ-ECG` |
-| **仓库可见性** | `PRIVATE`（`"isPrivate": true`，保护课程小组作业代码） |
+| **仓库可见性** | `PUBLIC`（`"isPrivate": false`，已按用户明确授权由 `PRIVATE` 切换为公开仓库） |
 | **主分支与代码提交 Hash** | `main`（Release `v1.0.0` 对应 commit：`a90b0672f4099efc4a8430b3e73cba215eb557f6`；初始提交：`7821a39d250d195c761704d5ada7a3a3901cdae8`） |
 | **Release 真实地址** | `https://github.com/JiahuiYe-FZU/EE301FZ-ECG/releases/tag/v1.0.0` |
 | **Release 标题** | `ECG Signal Processing Lab v1.0.0` |
