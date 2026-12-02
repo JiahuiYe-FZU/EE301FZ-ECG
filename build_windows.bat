@@ -16,8 +16,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [3/4] Copying quickstart and data attribution notice into distribution folder...
-copy /y "docs\WINDOWS_QUICKSTART.txt" "dist\ECG_Signal_Processing_Lab\README_QUICKSTART.txt" >nul
+echo [3/4] Copying the data attribution notice into the distribution folder...
 copy /y "data\DATA_LICENSE_AND_ATTRIBUTION.md" "dist\ECG_Signal_Processing_Lab\DATA_LICENSE_AND_ATTRIBUTION.md" >nul
 
 echo [4/4] Creating release archive EE301FZ_ECG_Windows_x64_v1.0.0.zip...

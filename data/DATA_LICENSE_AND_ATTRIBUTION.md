@@ -20,7 +20,7 @@
 Under **ODC-By 1.0**, redistribution of the MIT-BIH Arrhythmia Database data and expert annotations is permitted provided proper attribution is preserved:
 
 1. **Database Citation**:
-   Moody GB, Mark RG. *The impact of the MIT-BIH Arrhythmia Database.* IEEE Engineering in Medicine and Biology Magazine. 2001;20(3):45-50. PMID: 11446209. DOI: `10.13026/C2F305`.
+   Moody GB, Mark RG. *The impact of the MIT-BIH Arrhythmia Database.* IEEE Engineering in Medicine and Biology Magazine. 2001;20(3):45-50. PMID: 11446209. DOI: `10.1109/51.932724`.
 2. **PhysioNet Resource Citation**:
    Goldberger AL, Amaral LAN, Glass L, Hausdorff JM, Ivanov PCh, Mark RG, Mietus JE, Moody GB, Peng C-K, Stanley HE. *PhysioBank, PhysioToolkit, and PhysioNet: Components of a New Research Resource for Complex Physiologic Signals.* Circulation. 2000;101(23):e215-e220.
 
